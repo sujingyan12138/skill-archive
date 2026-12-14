@@ -140,6 +140,11 @@
       "repo": "mattpocock/skills",
       "path": "skills/engineering/to-tickets",
       "ref": "main"
+    },
+    "grill-me": {
+      "repo": "mattpocock/skills",
+      "path": "skills/productivity/grill-me",
+      "ref": "main"
     }
   }
 }
