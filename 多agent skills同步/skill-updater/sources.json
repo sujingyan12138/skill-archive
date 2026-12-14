@@ -23,16 +23,6 @@
       "path": "skills/skill-creator",
       "ref": "main"
     },
-    "frontend-design": {
-      "repo": "anthropics/skills",
-      "path": "skills/frontend-design",
-      "ref": "main"
-    },
-    "grill-me": {
-      "repo": "mattpocock/skills",
-      "path": "skills/productivity/grill-me",
-      "ref": "main"
-    },
     "grilling": {
       "repo": "mattpocock/skills",
       "path": "skills/productivity/grilling",
@@ -41,12 +31,28 @@
     "playwright-cli": {
       "repo": "microsoft/playwright-cli",
       "path": "skills/playwright-cli",
-      "ref": "main"
+      "ref": "main",
+      "transform": {
+        "SKILL.md": [
+          [
+            "^description: .*$",
+            "description: \"Automate a browser with Playwright CLI and write/run Playwright tests: an isolated fresh Chromium, reproducible scripts, E2E and CI, headless scraping. Use for test automation or scripted browsing that must NOT touch the user's real Chrome. If you need the user's logged-in Chrome or live API capture, use opencli-browser instead.\""
+          ]
+        ]
+      }
     },
     "opencli-browser": {
       "repo": "jackwener/opencli",
       "path": "skills/opencli-browser",
-      "ref": "main"
+      "ref": "main",
+      "transform": {
+        "SKILL.md": [
+          [
+            "^description: .*$",
+            "description: \"Drive the user's real, logged-in Chrome via OpenCLI: inspect pages, interact with logged-in sites, capture network/API evidence, and manage native tabs, groups and windows. Use when you need the user's existing logins, profile or API traffic. For isolated Playwright test automation use playwright-cli; for reusable site adapters see opencli-adapter-author.\""
+          ]
+        ]
+      }
     },
     "opencli-usage": {
       "repo": "jackwener/opencli",
@@ -60,11 +66,19 @@
       "note": "曾误以为是自建，实为 opencli 仓库自带"
     },
     "hatch-pet": {
-      "repo": "openai/skills",
-      "path": "skills/.curated/hatch-pet",
+      "repo": "legeling/awesome-codex-pet",
+      "path": ".agents/skills/hatch-pet-v2",
       "ref": "main",
-      "enabled": false,
-      "note": "本地版本含 v2 专属脚本（extract_cardinal_anchors / assemble_extended_atlas 等 15 个），比 openai/skills 上游新，覆盖会降级。确认真正上级来源后再启用。"
+      "enabled": true,
+      "note": "真实上游=legeling/awesome-codex-pet 的 .agents/skills/hatch-pet-v2（v2）。目录名与上游不同，用 transform 把 name 行改回 hatch-pet。",
+      "transform": {
+        "SKILL.md": [
+          [
+            "^name: hatch-pet-v2$",
+            "name: hatch-pet"
+          ]
+        ]
+      }
     },
     "notebooklm": {
       "repo": "teng-lin/notebooklm-py",
@@ -73,6 +87,14 @@
       "enabled": false,
       "mode": "package",
       "note": "本地只有 SKILL.md，由 PyPI 包 notebooklm-py 附带。正确更新方式：pip install -U notebooklm-py 后从包内重新取用 SKILL.md，不建议直接拉仓库。"
+    },
+    "reverse-engineer-anything": {
+      "repo": "morluto/rea",
+      "path": "",
+      "ref": "main",
+      "enabled": false,
+      "mode": "package",
+      "note": "由 npm 包 rea-agents 附带。正确更新方式：npm install -g rea-agents@latest 后从包内 skills/reverse-engineer-anything 取用 SKILL.md 及 references。"
     },
     "humanizer-latest": {
       "repo": "blader/humanizer",
@@ -88,6 +110,36 @@
           ]
         ]
       }
+    },
+    "planning-with-files": {
+      "repo": "OthmanAdi/planning-with-files",
+      "path": "skills/planning-with-files",
+      "ref": "master"
+    },
+    "to-spec": {
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/to-spec",
+      "ref": "main"
+    },
+    "in-your-own-words": {
+      "repo": "backnotprop/pstack",
+      "path": "skills/in-your-own-words",
+      "ref": "main"
+    },
+    "reframe": {
+      "repo": "backnotprop/pstack",
+      "path": "skills/reframe",
+      "ref": "main"
+    },
+    "sharpen": {
+      "repo": "backnotprop/pstack",
+      "path": "skills/sharpen",
+      "ref": "main"
+    },
+    "to-tickets": {
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/to-tickets",
+      "ref": "main"
     }
   }
 }
